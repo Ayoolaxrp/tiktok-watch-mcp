@@ -89,7 +89,7 @@ def vtt_to_text(vtt: str) -> str:
 
 def fetch_info(url: str) -> dict:
     throttle()
-    return ydl_call(YDL_BASE, lambda ydl: ydl.sanitize_info(ydl.extract_info(url, download=False)))
+    return ydl_call(YDL_BASE, lambda ydl: ydl.extract_info(url, download=False))
 
 
 def describe(info: dict) -> str:
@@ -123,12 +123,15 @@ def captions(info: dict) -> str | None:
     return vtt_to_text(raw) or None
 
 
-def download_clip(url: str, folder: str) -> str:
-    """Smallest file that still has picture and sound; deleted by the caller."""
+def download_clip(info: dict, folder: str) -> str:
+    """Smallest file that still has picture and sound; deleted by the caller.
+
+    Reuses the page already read by fetch_info, so TikTok sees one page load per video.
+    """
     throttle()
     opts = {**YDL_BASE, "skip_download": False, "format": "worst[vcodec!=none][acodec!=none]/worst",
             "outtmpl": os.path.join(folder, "clip.%(ext)s")}
-    return ydl_call(opts, lambda ydl: ydl.prepare_filename(ydl.extract_info(url, download=True)))
+    return ydl_call(opts, lambda ydl: ydl.prepare_filename(ydl.process_ie_result(dict(info), download=True)))
 
 
 def transcribe(path: str) -> str:
@@ -182,7 +185,7 @@ def tiktok_watch(url: str, frames: int = 4) -> list:
     if transcript is None or frames:
         folder = tempfile.mkdtemp(prefix="tiktok-watch-")
         try:
-            clip = download_clip(url, folder)
+            clip = download_clip(info, folder)
             if transcript is None:
                 transcript = transcribe(clip) or "(no speech found)"
                 source = f"local Whisper ({WHISPER_MODEL})"
