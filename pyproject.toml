@@ -1,0 +1,27 @@
+[project]
+name = "tiktok-watch-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude watch public TikTok videos locally: facts, transcript and frames. No account, no API key, nothing kept on disk."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["mcp", "tiktok", "claude", "whisper", "transcript", "model-context-protocol"]
+dependencies = [
+    "mcp>=2.3",
+    "yt-dlp[default,curl-cffi]>=2026.12.12",
+    "faster-whisper>=1.1",
+    "pillow>=10",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ayoolaxrp/tiktok-watch-mcp"
+
+[project.scripts]
+tiktok-watch-mcp = "tiktok_watch_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+include = ["tiktok_watch_mcp.py"]
