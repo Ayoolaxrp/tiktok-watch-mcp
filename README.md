@@ -19,7 +19,7 @@ Other TikTok MCP servers send your links to a hosted service that wants an accou
 
 ## Install
 
-You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/).
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
 **Claude Code**
 

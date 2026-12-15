@@ -17,7 +17,8 @@ SERVER = os.path.join(os.path.dirname(__file__), "..", "tiktok_watch_mcp.py")
 
 
 async def main(url: str, frames: int) -> None:
-    params = StdioServerParameters(command=sys.executable, args=[SERVER])
+    settings = {k: v for k, v in os.environ.items() if k.startswith("TIKTOK_")}
+    params = StdioServerParameters(command=sys.executable, args=[SERVER], env=settings)
     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
         await session.initialize()
         tools = sorted(t.name for t in (await session.list_tools()).tools)
