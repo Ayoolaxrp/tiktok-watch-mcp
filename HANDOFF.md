@@ -1,7 +1,8 @@
 # Handoff
 
-## Where we stopped (14 Dec 2026)
+## Where we stopped (15 Dec 2026)
 
-- Done: MCP server (`tiktok_watch_mcp.py`, mcp 2.x `MCPServer`), two tools, plain error messages, offline tests (11 pass), live stdio check script. Live: tiktok_info passed over MCP on 14 Dec; tiktok_watch reuses the first page load (one TikTok page hit per video).
-- Next: run the manual "live" GitHub Actions job (workflow_dispatch with live_url); the laptop link to TikTok kept timing out on 14 Dec. Whisper + frames verified locally on a real TikTok clip on 15 Dec.
-- Not done: comments, private videos, a demo GIF for the README.
+- Public at https://github.com/Ayoolaxrp/tiktok-watch-mcp, release v0.1.0, topics set.
+- Verified: 11 offline tests (Python 3.11 and 3.14 on GitHub), live end-to-end MCP run on GitHub Actions (facts, Whisper transcript, 3 frames, no temp files left), Whisper and frames on a real local TikTok clip.
+- Live checks from a home connection get throttled by TikTok after about ten quick requests; run them on GitHub instead: `gh workflow run tests.yml -f live_url=<public tiktok link>`.
+- Not done: demo GIF in the README, Glama listing, awesome-mcp-servers submissions, the caption path (no public video with TikTok captions found yet), comments.
