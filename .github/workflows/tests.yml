@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live_url:
+        description: "Public TikTok link for a live end-to-end check (optional)"
+        required: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . pytest
+      - run: python -m pytest -q tests
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live_url != ''
+    runs-on: ubuntu-latest
+    env:
+      TIKTOK_WHISPER_MODEL: base
+      LIVE_URL: ${{ inputs.live_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e .
+      - run: python tests/live_check.py "$LIVE_URL" 3
