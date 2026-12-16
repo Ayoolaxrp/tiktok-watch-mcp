@@ -14,7 +14,7 @@ Other TikTok MCP servers send your links to a hosted service that wants an accou
 
 - **Captions first.** If TikTok already has captions for the video, they are used and no media is fetched at all.
 - **Local Whisper otherwise.** The smallest copy of the clip goes to a temp folder, is transcribed with [faster-whisper](https://github.com/SYSTRAN/faster-whisper), sampled for frames, and deleted in the same call.
-- **Polite by default.** Requests to TikTok are spaced out (8 seconds apart by default), so your IP address does not get rate-limited.
+- **Polite by default.** Requests to TikTok are spaced out (8 seconds apart by default), which lowers the chance of your IP address being rate-limited.
 - **Public videos only.** It never asks for your TikTok login, so your account is never involved.
 
 ## Install
@@ -65,7 +65,7 @@ Set these as environment variables in your MCP config if you want to change them
 ## Is this safe to use?
 
 - **Your TikTok account:** not at risk. The server never logs in and only reads public videos.
-- **Your IP address:** TikTok slows down or challenges addresses that send many requests quickly. In testing, around ten fast requests were enough to slow responses from 2 seconds to 20. The built-in spacing keeps normal use well under that.
+- **Your IP address:** TikTok may slow down or challenge addresses that send many requests quickly. The built-in spacing lowers that risk but cannot remove it. Some connections also reach TikTok poorly without any rate limit, and then requests time out.
 - **TikTok's terms:** TikTok's Terms of Service do not allow automated collection of content. This tool is meant for personal research and analysis of a few videos at a time. Do not use it to bulk-download, re-upload or redistribute other people's videos. You are responsible for how you use it.
 
 ## How it works

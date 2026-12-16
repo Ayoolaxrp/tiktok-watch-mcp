@@ -62,8 +62,8 @@ def ydl_call(opts: dict, fn):
     except (yt_dlp.utils.DownloadError, yt_dlp.networking.exceptions.RequestError) as e:
         msg = str(e)
         if any(sign in msg.lower() for sign in SLOW_SIGNS):
-            raise ToolError("TikTok is not answering right now. This usually means it is slowing down your "
-                            "internet address after many requests. Wait 15 to 30 minutes and try again.") from e
+            raise ToolError("TikTok is not answering right now. Your connection to it may be poor, or it may be "
+                            "limiting your internet address. Wait 15 to 30 minutes and try again.") from e
         raise ToolError("TikTok could not open this video. It may be private, deleted or blocked in your "
                         f"country. Details: {msg[:200]}") from e
 
